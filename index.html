@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEVEL 14 UNLOCKED 🎮</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --neon:#00ffe1;
+  --green:#3bd16f;
+  --red:#e63946;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  background:#000;
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+}
+
+/* MATRIX */
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+/* LOADING */
+#loading{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+.loading-text{
+  font-family:'Press Start 2P';
+  color:var(--neon);
+}
+.spinner{
+  width:60px;height:60px;
+  border:4px solid rgba(0,255,225,.2);
+  border-top:4px solid var(--neon);
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* INTRO */
+#intro{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.9);
+  z-index:9;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.level{
+  font-family:'Press Start 2P';
+  font-size:2.2rem;
+  color:var(--red);
+}
+.loader{
+  width:70%;
+  max-width:300px;
+  height:10px;
+  border:2px solid var(--green);
+  margin-top:25px;
+}
+.bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--green),var(--red));
+  animation:load 3s forwards;
+}
+@keyframes load{to{width:100%}}
+
+/* SCREENS */
+.screen{
+  display:none;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* CARD */
+.card{
+  width:90%;
+  max-width:420px;
+  background:rgba(10,10,10,.9);
+  border-radius:22px;
+  padding:22px;
+  text-align:center;
+  border:2px solid var(--neon);
+  box-shadow:0 0 30px var(--neon);
+}
+
+/* AVATAR */
+.avatar{
+  width:120px;height:120px;
+  margin:0 auto 10px;
+  border-radius:50%;
+  border:3px solid var(--neon);
+  box-shadow:0 0 30px var(--neon);
+  overflow:hidden;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+
+/* BUTTON */
+.btn{
+  margin:8px 4px;
+  padding:10px 16px;
+  border:none;
+  border-radius:20px;
+  background:var(--green);
+  font-family:'Press Start 2P';
+  font-size:.65rem;
+  cursor:pointer;
+}
+
+/* ===== SKILL TREE ===== */
+.skill-tree{
+  position:relative;
+  margin:20px auto;
+  width:260px;
+  height:280px;
+}
+.trunk{
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:14px;
+  height:120px;
+  background:linear-gradient(#5b3a1e,#3a2412);
+  border-radius:8px;
+}
+.trunk.grown{height:170px}
+
+.branch{
+  position:absolute;
+  width:70px;
+  height:4px;
+  background:#5b3a1e;
+  top:110px;
+}
+.branch.left{left:30px;transform:rotate(-20deg)}
+.branch.right{right:30px;transform:rotate(20deg)}
+
+.node{
+  position:absolute;
+  width:80px;
+  height:80px;
+  background:#001c18;
+  border:2px solid #2b6f6a;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:.4s;
+  font-size:.6rem;
+  color:#cffff6;
+  text-align:center;
+  line-height:1.1;
+}
+.node span{
+  font-size:1.1rem;
+}
+
+.node.unlocked{
+  border-color:var(--neon);
+  box-shadow:0 0 20px var(--neon);
+}
+
+.root{bottom:150px;left:50%;transform:translateX(-50%)}
+.left1{top:30px;left:0}
+.left2{top:120px;left:10px}
+.right1{top:30px;right:0}
+.right2{top:120px;right:10px}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin:18px 0;
+}
+.gallery figure{text-align:center;margin:0}
+.gallery img{
+  width:100%;
+  height:160px;
+  object-fit:contain;
+  background:#000;
+  padding:6px;
+  border-radius:16px;
+  border:2px solid var(--neon);
+  box-shadow:0 0 18px var(--neon);
+}
+.gallery figcaption{
+  font-size:.7rem;
+  color:#cffff6;
+  margin-top:6px;
+}
+
+/* ACHIEVEMENT */
+.achievement{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#000;
+  border:2px solid var(--neon);
+  padding:10px 18px;
+  border-radius:12px;
+  box-shadow:0 0 20px var(--neon);
+  font-size:.8rem;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<audio id="bgm" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="loading-text">INITIALIZING BIRTHDAY GAME…</div>
+  <div class="spinner"></div>
+</div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="level">LEVEL 14</div>
+  <div class="loader"><div class="bar"></div></div>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="screen">
+  <div class="card">
+    <div class="avatar"><img src="avatar.jpg"></div>
+
+    <h2 style="color:var(--neon)">Famitha 🎂</h2>
+
+    <p>
+      Welcome to <strong>Level 14</strong><br>
+      Stronger, kinder, and more legendary ✨
+    </p>
+
+    <p style="font-size:.85rem;color:#cffff6;line-height:1.6">
+      This year is a new chapter 🌱<br>
+      Grow at your own pace, shine in your own way ✨
+    </p>
+
+    <p style="margin-top:14px;font-size:.8rem;color:#aaa;line-height:1.6">
+      With love from 💖<br>
+      <strong>Shazana</strong> (favourite cousin 😉)<br>
+      Shahir &amp; Shebin<br>
+      Super Aunt ✨<br>
+      Loving Grandma &amp; Grandpa 🌸
+    </p>
+
+    <button class="btn" onclick="toggleMusic()">🎵 MUSIC ON/OFF</button><br>
+    <button class="btn" onclick="openScreen('skills')">🧠 SKILLS</button>
+    <button class="btn" onclick="openScreen('gallery')">🖼️ MEMORIES</button>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div id="skills" class="screen">
+  <div class="card">
+    <h2 style="color:var(--neon)">🧠 Skill Tree</h2>
+
+    <div class="skill-tree">
+      <div class="trunk"></div>
+      <div class="branch left"></div>
+      <div class="branch right"></div>
+
+      <div class="node root unlocked">
+        <span>🌱</span>
+        You
+      </div>
+
+      <div class="node left1">
+        <span>🎮</span>
+        Gaming
+      </div>
+
+      <div class="node left2">
+        <span>🎨</span>
+        Creative
+      </div>
+
+      <div class="node right1">
+        <span>💖</span>
+        Kind
+      </div>
+
+      <div class="node right2">
+        <span>🚀</span>
+        Potential
+      </div>
+    </div>
+
+    <button class="btn" onclick="openScreen('main')">⬅ BACK</button>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div id="gallery" class="screen">
+  <div class="card">
+    <h2 style="color:var(--neon)">🖼️ Memory Gallery</h2>
+
+    <div class="gallery">
+      <figure><img src="mem1.jpg"><figcaption>Your smile has always lit up our hearts 💖</figcaption></figure>
+      <figure><img src="mem2.jpg"><figcaption>Simple moments, forever memories ✨</figcaption></figure>
+      <figure><img src="ach1.jpg"><figcaption>Adventures that made you braver 🌿</figcaption></figure>
+      <figure><img src="ach2.jpg"><figcaption>Curiosity that makes you special 🌸</figcaption></figure>
+    </div>
+
+    <button class="btn" onclick="openScreen('main')">⬅ BACK</button>
+  </div>
+</div>
+
+<script>
+/* MATRIX */
+const c=document.getElementById("matrix");
+const ctx=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+const chars="01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const font=16;
+const cols=c.width/font;
+const drops=Array(Math.floor(cols)).fill(1);
+setInterval(()=>{
+  ctx.fillStyle="rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle="#00ffe1";
+  ctx.font=font+"px monospace";
+  drops.forEach((y,i)=>{
+    const t=chars[Math.floor(Math.random()*chars.length)];
+    ctx.fillText(t,i*font,y*font);
+    drops[i]=(y*font>c.height&&Math.random()>0.975)?0:y+1;
+  });
+},33);
+
+/* FLOW */
+const bgm=document.getElementById("bgm");
+bgm.volume=0.22;
+
+setTimeout(()=>{
+  loading.style.display="none";
+  intro.style.display="flex";
+},2000);
+
+setTimeout(()=>{
+  intro.style.display="none";
+  openScreen("main");
+  bgm.play().catch(()=>{});
+},5500);
+
+function openScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.style.display="none");
+  document.getElementById(id).style.display="flex";
+}
+
+function toggleMusic(){
+  bgm.paused ? bgm.play() : bgm.pause();
+}
+</script>
+
+</body>
+</html>
